@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ironrootsfestival.example.com/api/json-schema/performer-by-id.json",
+  "title": "PerformerDetail",
+  "description": "Response schema for GET /api/performers/{id} — single performer with embedded events",
+  "type": "object",
+  "required": ["id", "name", "genre", "country", "events", "links"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^P[0-9]{2}$",
+      "description": "Performer identifier — P followed by 2 digits",
+      "example": "P01"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "example": "Metallica"
+    },
+    "genre": {
+      "type": "string",
+      "enum": [
+        "Heavy Metal", "Hard Rock", "Alternative Rock", "Indie Rock",
+        "Punk Rock", "Pop Punk", "Metalcore", "Industrial Metal",
+        "Alternative Metal", "Nu Metal", "Thrash Metal", "Power Metal",
+        "Symphonic Metal", "Progressive Metal", "Rock", "Grunge",
+        "Britpop", "Garage Rock"
+      ]
+    },
+    "country": {
+      "type": "string",
+      "minLength": 1,
+      "example": "USA"
+    },
+    "events": {
+      "type": "array",
+      "description": "All programme events this performer appears in",
+      "items": { "$ref": "#/$defs/PerformerEventStub" }
+    },
+    "links": {
+      "type": "object",
+      "required": ["self", "events"],
+      "additionalProperties": false,
+      "properties": {
+        "self":   { "type": "string" },
+        "events": { "type": "string" }
+      }
+    }
+  },
+  "$defs": {
+    "PerformerEventStub": {
+      "type": "object",
+      "required": ["id", "day", "venueId", "start", "end", "links"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^E[0-9]{2}$",
+          "description": "Event identifier — E followed by 2 digits",
+          "example": "E01"
+        },
+        "day":     { "type": "string", "format": "date" },
+        "venueId": { "type": "string", "pattern": "^V[0-9]+$" },
+        "start":   { "type": "string", "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$" },
+        "end":     { "type": "string", "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$" },
+        "links": {
+          "type": "object",
+          "required": ["self"],
+          "additionalProperties": false,
+          "properties": {
+            "self": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}

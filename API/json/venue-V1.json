@@ -1,0 +1,11 @@
+{
+  "id": "V1",
+  "name": "Thunder Stage",
+  "capacity": 18000,
+  "type": "Outdoor Main Stage",
+  "eventCount": 30,
+  "links": {
+    "self": "/api/venues/V1",
+    "events": "/api/events?venueId=V1"
+  }
+}

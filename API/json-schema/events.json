@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ironrootsfestival.example.com/api/json-schema/events.json",
+  "title": "EventList",
+  "description": "Response schema for GET /api/events — filtered, paginated list",
+  "type": "object",
+  "required": ["total", "page", "pageSize", "filters", "items"],
+  "additionalProperties": false,
+  "properties": {
+    "total":    { "type": "integer", "minimum": 0 },
+    "page":     { "type": "integer", "minimum": 1 },
+    "pageSize": { "type": "integer", "minimum": 1, "maximum": 100 },
+    "filters": {
+      "type": "object",
+      "required": ["day", "venueId", "performerId"],
+      "additionalProperties": false,
+      "properties": {
+        "day":         { "type": ["string", "null"], "format": "date" },
+        "venueId":     { "type": ["string", "null"], "pattern": "^V[0-9]+$" },
+        "performerId": { "type": ["string", "null"], "pattern": "^P[0-9]{2}$" }
+      }
+    },
+    "items": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/EventSummary" }
+    }
+  },
+  "$defs": {
+    "EventSummary": {
+      "type": "object",
+      "required": ["id", "day", "venueId", "venueName", "performerId", "performerName", "start", "end", "links"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^E[0-9]{2}$",
+          "description": "Event identifier — E followed by 2 digits",
+          "example": "E01"
+        },
+        "day":           { "type": "string", "format": "date" },
+        "venueId":       { "type": "string", "pattern": "^V[0-9]+$" },
+        "venueName":     { "type": "string", "minLength": 1 },
+        "performerId":   { "type": "string", "pattern": "^P[0-9]{2}$" },
+        "performerName": { "type": "string", "minLength": 1 },
+        "start":         { "type": "string", "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$" },
+        "end":           { "type": "string", "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$" },
+        "links": {
+          "type": "object",
+          "required": ["self"],
+          "additionalProperties": false,
+          "properties": {
+            "self": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}

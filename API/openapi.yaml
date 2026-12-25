@@ -1,0 +1,869 @@
+openapi: 3.1.0
+
+info:
+  title: Iron Roots Festival API
+  description: >
+    Read-only REST API for Iron Roots Festival 2026 (Prague, 24–26 July 2026).
+    All data is derived from festival.xml via XSLT transformations.
+    All endpoints are GET-only and return application/json.
+  version: 1.0.0
+  contact:
+    name: Iron Roots Festival
+    url: https://ironrootsfestival.com
+
+servers:
+  - url: https://ironrootsfestival.com
+    description: Production server
+  - url: http://localhost:8080
+    description: Local development server
+
+# ---------------------------------------------------------------------------
+# Reusable components
+# ---------------------------------------------------------------------------
+components:
+
+  # --- Parameters -----------------------------------------------------------
+  parameters:
+
+    PageParam:
+      name: page
+      in: query
+      description: Page number (1-based).
+      required: false
+      schema:
+        type: integer
+        minimum: 1
+        default: 1
+      example: 1
+
+    PageSizeParam:
+      name: pageSize
+      in: query
+      description: Number of items per page.
+      required: false
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 20
+      example: 20
+
+    VenueIdPath:
+      name: id
+      in: path
+      description: Venue identifier (e.g. V1).
+      required: true
+      schema:
+        type: string
+        pattern: '^V[0-9]+$'
+      example: V1
+
+    PerformerIdPath:
+      name: id
+      in: path
+      description: Performer identifier (e.g. P01).
+      required: true
+      schema:
+        type: string
+        pattern: '^P[0-9]{2}$'
+      example: P01
+
+    EventIdPath:
+      name: id
+      in: path
+      description: Event identifier (e.g. E01).
+      required: true
+      schema:
+        type: string
+        pattern: '^E[0-9]{2}$'
+      example: E01
+
+  # --- Reusable schemas -----------------------------------------------------
+  schemas:
+
+    # ---- Primitives / value types ------------------------------------------
+
+    VenueId:
+      type: string
+      pattern: '^V[0-9]+$'
+      description: Venue identifier — V followed by one or more digits.
+      example: V1
+
+    PerformerId:
+      type: string
+      pattern: '^P[0-9]{2}$'
+      description: Performer identifier — P followed by exactly 2 digits.
+      example: P01
+
+    EventId:
+      type: string
+      pattern: '^E[0-9]{2}$'
+      description: Event identifier — E followed by exactly 2 digits.
+      example: E01
+
+    TimeString:
+      type: string
+      pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$'
+      description: Time in HH:MM format (24-hour clock).
+      example: '11:15'
+
+    CurrencyCode:
+      type: string
+      pattern: '^[A-Z]{3}$'
+      description: Three-letter currency code.
+      example: EUR
+
+    Genre:
+      type: string
+      enum:
+        - Heavy Metal
+        - Hard Rock
+        - Alternative Rock
+        - Indie Rock
+        - Punk Rock
+        - Pop Punk
+        - Metalcore
+        - Industrial Metal
+        - Alternative Metal
+        - Nu Metal
+        - Thrash Metal
+        - Power Metal
+        - Symphonic Metal
+        - Progressive Metal
+        - Rock
+        - Grunge
+        - Britpop
+        - Garage Rock
+
+    VenueType:
+      type: string
+      enum:
+        - Outdoor Main Stage
+        - Outdoor Secondary Stage
+        - Indoor Stage
+        - Indoor Arena
+
+    # ---- Sub-objects -------------------------------------------------------
+
+    Location:
+      type: object
+      required: [city, country]
+      additionalProperties: false
+      properties:
+        city:
+          type: string
+          minLength: 1
+          example: Prague
+        country:
+          type: string
+          minLength: 1
+          example: Czech Republic
+
+    DateRange:
+      type: object
+      required: [start, end]
+      additionalProperties: false
+      properties:
+        start:
+          type: string
+          format: date
+          example: '2026-07-24'
+        end:
+          type: string
+          format: date
+          example: '2026-07-26'
+
+    TicketTier:
+      type: object
+      required: [id, name, price, currency]
+      additionalProperties: false
+      properties:
+        id:
+          type: string
+          pattern: '^T[0-9]$'
+          example: T1
+        name:
+          type: string
+          minLength: 1
+          example: 3-Day Pass
+        price:
+          type: number
+          exclusiveMinimum: 0
+          example: 189.99
+        currency:
+          $ref: '#/components/schemas/CurrencyCode'
+
+    FestivalLinks:
+      type: object
+      required: [self, venues, performers, events]
+      additionalProperties: false
+      properties:
+        self:       { type: string, example: /api/festival }
+        venues:     { type: string, example: /api/venues }
+        performers: { type: string, example: /api/performers }
+        events:     { type: string, example: /api/events }
+
+    VenueLinks:
+      type: object
+      required: [self, events]
+      additionalProperties: false
+      properties:
+        self:   { type: string, example: /api/venues/V1 }
+        events: { type: string, example: '/api/events?venueId=V1' }
+
+    PerformerLinks:
+      type: object
+      required: [self, events]
+      additionalProperties: false
+      properties:
+        self:   { type: string, example: /api/performers/P01 }
+        events: { type: string, example: '/api/events?performerId=P01' }
+
+    EventSelfLink:
+      type: object
+      required: [self]
+      additionalProperties: false
+      properties:
+        self: { type: string, example: /api/events/E01 }
+
+    EventDetailLinks:
+      type: object
+      required: [self, venue, performer]
+      additionalProperties: false
+      properties:
+        self:      { type: string, example: /api/events/E01 }
+        venue:     { type: string, example: /api/venues/V1 }
+        performer: { type: string, example: /api/performers/P01 }
+
+    # ---- Inline venue / performer (embedded in EventDetail) ----------------
+
+    VenueInline:
+      type: object
+      required: [id, name, capacity, type]
+      additionalProperties: false
+      properties:
+        id:       { $ref: '#/components/schemas/VenueId' }
+        name:     { type: string, minLength: 1, example: Thunder Stage }
+        capacity: { type: integer, minimum: 500, maximum: 200000, example: 18000 }
+        type:     { $ref: '#/components/schemas/VenueType' }
+
+    PerformerInline:
+      type: object
+      required: [id, name, genre, country]
+      additionalProperties: false
+      properties:
+        id:      { $ref: '#/components/schemas/PerformerId' }
+        name:    { type: string, minLength: 1, example: Metallica }
+        genre:   { $ref: '#/components/schemas/Genre' }
+        country: { type: string, minLength: 1, example: USA }
+
+    # ---- Performer event stub (embedded in PerformerDetail) ----------------
+
+    PerformerEventStub:
+      type: object
+      required: [id, day, venueId, start, end, links]
+      additionalProperties: false
+      properties:
+        id:      { $ref: '#/components/schemas/EventId' }
+        day:     { type: string, format: date }
+        venueId: { $ref: '#/components/schemas/VenueId' }
+        start:   { $ref: '#/components/schemas/TimeString' }
+        end:     { $ref: '#/components/schemas/TimeString' }
+        links:   { $ref: '#/components/schemas/EventSelfLink' }
+
+    # ---- Top-level resource schemas ----------------------------------------
+
+    Festival:
+      type: object
+      required: [id, name, edition, year, description, location, dates, tickets, links]
+      additionalProperties: false
+      properties:
+        id:
+          type: string
+          pattern: '^IRF[0-9]{4}$'
+          example: IRF2026
+        name:
+          type: string
+          minLength: 1
+          example: Iron Roots Festival
+        edition:
+          type: integer
+          minimum: 1
+          maximum: 99
+          example: 3
+        year:
+          type: integer
+          minimum: 2000
+          maximum: 2099
+          example: 2026
+        description:
+          type: string
+          minLength: 1
+        location:
+          $ref: '#/components/schemas/Location'
+        dates:
+          $ref: '#/components/schemas/DateRange'
+        tickets:
+          type: array
+          minItems: 1
+          items:
+            $ref: '#/components/schemas/TicketTier'
+        links:
+          $ref: '#/components/schemas/FestivalLinks'
+
+    Venue:
+      type: object
+      required: [id, name, capacity, type, links]
+      additionalProperties: false
+      properties:
+        id:       { $ref: '#/components/schemas/VenueId' }
+        name:     { type: string, minLength: 1, example: Thunder Stage }
+        capacity: { type: integer, minimum: 500, maximum: 200000, example: 18000 }
+        type:     { $ref: '#/components/schemas/VenueType' }
+        links:    { $ref: '#/components/schemas/VenueLinks' }
+
+    VenueDetail:
+      type: object
+      required: [id, name, capacity, type, eventCount, links]
+      additionalProperties: false
+      properties:
+        id:         { $ref: '#/components/schemas/VenueId' }
+        name:       { type: string, minLength: 1, example: Thunder Stage }
+        capacity:   { type: integer, minimum: 500, maximum: 200000, example: 18000 }
+        type:       { $ref: '#/components/schemas/VenueType' }
+        eventCount: { type: integer, minimum: 0, example: 30 }
+        links:      { $ref: '#/components/schemas/VenueLinks' }
+
+    PerformerSummary:
+      type: object
+      required: [id, name, genre, country, links]
+      additionalProperties: false
+      properties:
+        id:      { $ref: '#/components/schemas/PerformerId' }
+        name:    { type: string, minLength: 1, example: Metallica }
+        genre:   { $ref: '#/components/schemas/Genre' }
+        country: { type: string, minLength: 1, example: USA }
+        links:   { $ref: '#/components/schemas/PerformerLinks' }
+
+    PerformerDetail:
+      type: object
+      required: [id, name, genre, country, events, links]
+      additionalProperties: false
+      properties:
+        id:      { $ref: '#/components/schemas/PerformerId' }
+        name:    { type: string, minLength: 1, example: Metallica }
+        genre:   { $ref: '#/components/schemas/Genre' }
+        country: { type: string, minLength: 1, example: USA }
+        events:
+          type: array
+          items:
+            $ref: '#/components/schemas/PerformerEventStub'
+        links:   { $ref: '#/components/schemas/PerformerLinks' }
+
+    EventSummary:
+      type: object
+      required: [id, day, venueId, venueName, performerId, performerName, start, end, links]
+      additionalProperties: false
+      properties:
+        id:            { $ref: '#/components/schemas/EventId' }
+        day:           { type: string, format: date, example: '2026-07-24' }
+        venueId:       { $ref: '#/components/schemas/VenueId' }
+        venueName:     { type: string, minLength: 1, example: Thunder Stage }
+        performerId:   { $ref: '#/components/schemas/PerformerId' }
+        performerName: { type: string, minLength: 1, example: Metallica }
+        start:         { $ref: '#/components/schemas/TimeString' }
+        end:           { $ref: '#/components/schemas/TimeString' }
+        links:         { $ref: '#/components/schemas/EventSelfLink' }
+
+    EventDetail:
+      type: object
+      required: [id, day, start, end, venue, performer, links]
+      additionalProperties: false
+      properties:
+        id:        { $ref: '#/components/schemas/EventId' }
+        day:       { type: string, format: date, example: '2026-07-24' }
+        start:     { $ref: '#/components/schemas/TimeString' }
+        end:       { $ref: '#/components/schemas/TimeString' }
+        venue:     { $ref: '#/components/schemas/VenueInline' }
+        performer: { $ref: '#/components/schemas/PerformerInline' }
+        links:     { $ref: '#/components/schemas/EventDetailLinks' }
+
+    # ---- Paginated wrappers ------------------------------------------------
+
+    PerformerListResponse:
+      type: object
+      required: [total, page, pageSize, items]
+      additionalProperties: false
+      properties:
+        total:    { type: integer, minimum: 0, example: 60 }
+        page:     { type: integer, minimum: 1, example: 1 }
+        pageSize: { type: integer, minimum: 1, maximum: 100, example: 20 }
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/PerformerSummary'
+
+    VenueListResponse:
+      type: array
+      minItems: 1
+      items:
+        $ref: '#/components/schemas/Venue'
+
+    EventListResponse:
+      type: object
+      required: [total, page, pageSize, filters, items]
+      additionalProperties: false
+      properties:
+        total:    { type: integer, minimum: 0, example: 20 }
+        page:     { type: integer, minimum: 1, example: 1 }
+        pageSize: { type: integer, minimum: 1, maximum: 100, example: 20 }
+        filters:
+          type: object
+          required: [day, venueId, performerId]
+          additionalProperties: false
+          properties:
+            day:
+              type: [string, 'null']
+              format: date
+              example: '2026-07-24'
+            venueId:
+              type: [string, 'null']
+              pattern: '^V[0-9]+$'
+              example: null
+            performerId:
+              type: [string, 'null']
+              pattern: '^P[0-9]{2}$'
+              example: null
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/EventSummary'
+
+    # ---- Error responses ---------------------------------------------------
+
+    Error400:
+      type: object
+      required: [error, message, status]
+      additionalProperties: false
+      properties:
+        error:   { type: string, example: Bad Request }
+        message: { type: string, example: 'Parameter ''page'' must be a positive integer.' }
+        status:  { type: integer, enum: [400], example: 400 }
+
+    Error404:
+      type: object
+      required: [error, message, status]
+      additionalProperties: false
+      properties:
+        error:   { type: string, example: Not Found }
+        message: { type: string, example: 'Venue ''V99'' does not exist.' }
+        status:  { type: integer, enum: [404], example: 404 }
+
+  # --- Reusable responses ---------------------------------------------------
+  responses:
+
+    BadRequest:
+      description: Bad request — invalid or missing query parameter.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error400'
+          example:
+            error: Bad Request
+            message: "Parameter 'page' must be a positive integer."
+            status: 400
+
+    NotFound:
+      description: Resource not found.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error404'
+          example:
+            error: Not Found
+            message: "Resource does not exist."
+            status: 404
+
+# ---------------------------------------------------------------------------
+# Paths
+# ---------------------------------------------------------------------------
+paths:
+
+  # --------------------------------------------------------------------------
+  # GET /api/festival
+  # --------------------------------------------------------------------------
+  /api/festival:
+    get:
+      operationId: getFestival
+      summary: Festival overview
+      description: >
+        Returns the festival identity, description, date range, location,
+        ticket tiers, and hypermedia links to all collection endpoints.
+        This endpoint corresponds to the XSLT transformation
+        `API/transformation/get-festival.xslt`.
+      tags: [Festival]
+      responses:
+        '200':
+          description: Festival overview retrieved successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Festival'
+              example:
+                id: IRF2026
+                name: Iron Roots Festival
+                edition: 3
+                year: 2026
+                description: >
+                  Iron Roots Festival is a three-day international rock festival
+                  held annually in Prague, Czech Republic.
+                location:
+                  city: Prague
+                  country: Czech Republic
+                dates:
+                  start: '2026-07-24'
+                  end: '2026-07-26'
+                tickets:
+                  - id: T1
+                    name: 3-Day Pass
+                    price: 189.99
+                    currency: EUR
+                  - id: T2
+                    name: Single Day Ticket
+                    price: 79.99
+                    currency: EUR
+                  - id: T3
+                    name: VIP Package
+                    price: 349.99
+                    currency: EUR
+                links:
+                  self: /api/festival
+                  venues: /api/venues
+                  performers: /api/performers
+                  events: /api/events
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  # --------------------------------------------------------------------------
+  # GET /api/venues
+  # --------------------------------------------------------------------------
+  /api/venues:
+    get:
+      operationId: getVenues
+      summary: List all venues
+      description: >
+        Returns an array of all festival stages/venues.
+        This endpoint corresponds to `API/transformation/get-venues.xslt`.
+      tags: [Venues]
+      responses:
+        '200':
+          description: Array of venues retrieved successfully.
+          content:
+            application/json:
+              schema:
+                  $ref: '#/components/schemas/VenueListResponse'
+              example:
+                - id: V1
+                  name: Thunder Stage
+                  capacity: 18000
+                  type: Outdoor Main Stage
+                  links:
+                    self: /api/venues/V1
+                    events: '/api/events?venueId=V1'
+                - id: V2
+                  name: Underground Stage
+                  capacity: 6000
+                  type: Outdoor Secondary Stage
+                  links:
+                    self: /api/venues/V2
+                    events: '/api/events?venueId=V2'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  # --------------------------------------------------------------------------
+  # GET /api/venues/{id}
+  # --------------------------------------------------------------------------
+  /api/venues/{id}:
+    get:
+      operationId: getVenueById
+      summary: Get venue by ID
+      description: >
+        Returns a single venue identified by its ID, enriched with an
+        `eventCount` field showing how many events are scheduled there.
+        This endpoint corresponds to `API/transformation/get-venue-by-id.xslt`
+        (run with `--stringparam venueId {id}`).
+      tags: [Venues]
+      parameters:
+        - $ref: '#/components/parameters/VenueIdPath'
+      responses:
+        '200':
+          description: Venue retrieved successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VenueDetail'
+              example:
+                id: V1
+                name: Thunder Stage
+                capacity: 18000
+                type: Outdoor Main Stage
+                eventCount: 30
+                links:
+                  self: /api/venues/V1
+                  events: '/api/events?venueId=V1'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  # --------------------------------------------------------------------------
+  # GET /api/performers
+  # --------------------------------------------------------------------------
+  /api/performers:
+    get:
+      operationId: getPerformers
+      summary: List performers (paginated)
+      description: >
+        Returns a paginated list of all performers.
+        Supports `page` and `pageSize` query parameters for pagination.
+        This endpoint corresponds to `API/transformation/get-performers.xslt`
+        (run with `--param page N --param pageSize N`).
+      tags: [Performers]
+      parameters:
+        - $ref: '#/components/parameters/PageParam'
+        - $ref: '#/components/parameters/PageSizeParam'
+      responses:
+        '200':
+          description: Paginated performer list retrieved successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PerformerListResponse'
+              example:
+                total: 60
+                page: 1
+                pageSize: 20
+                items:
+                  - id: P01
+                    name: Metallica
+                    genre: Heavy Metal
+                    country: USA
+                    links:
+                      self: /api/performers/P01
+                      events: '/api/events?performerId=P01'
+                  - id: P02
+                    name: Iron Maiden
+                    genre: Heavy Metal
+                    country: UK
+                    links:
+                      self: /api/performers/P02
+                      events: '/api/events?performerId=P02'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  # --------------------------------------------------------------------------
+  # GET /api/performers/{id}
+  # --------------------------------------------------------------------------
+  /api/performers/{id}:
+    get:
+      operationId: getPerformerById
+      summary: Get performer by ID
+      description: >
+        Returns a single performer with full detail, including an embedded
+        array of all events this performer appears in.
+        This endpoint corresponds to `API/transformation/get-performer-by-id.xslt`
+        (run with `--stringparam performerId {id}`).
+      tags: [Performers]
+      parameters:
+        - $ref: '#/components/parameters/PerformerIdPath'
+      responses:
+        '200':
+          description: Performer retrieved successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PerformerDetail'
+              example:
+                id: P01
+                name: Metallica
+                genre: Heavy Metal
+                country: USA
+                events:
+                  - id: E50
+                    day: '2026-07-26'
+                    venueId: V1
+                    start: '22:30'
+                    end: '23:30'
+                    links:
+                      self: /api/events/E50
+                links:
+                  self: /api/performers/P01
+                  events: '/api/events?performerId=P01'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  # --------------------------------------------------------------------------
+  # GET /api/events
+  # --------------------------------------------------------------------------
+  /api/events:
+    get:
+      operationId: getEvents
+      summary: List events (filtered, paginated)
+      description: >
+        Returns a paginated, optionally filtered list of programme events.
+
+
+        **Filters** (all optional, combinable):
+
+        - `day` — restrict to events on a specific ISO date (e.g. `2026-07-24`)
+        - `venueId` — restrict to events at a specific venue (e.g. `V1`)
+        - `performerId` — restrict to events by a specific performer (e.g. `P01`)
+
+
+        **Pagination**: use `page` and `pageSize`.
+
+
+        The active filter values are echoed back in the `filters` object of
+        the response (`null` when not applied).
+
+
+        This endpoint corresponds to `API/transformation/get-events.xslt`
+        (run with `--stringparam day ... --stringparam venueId ...
+        --stringparam performerId ... --param page N --param pageSize N`).
+      tags: [Events]
+      parameters:
+        - name: day
+          in: query
+          description: Filter by festival day (ISO 8601 date).
+          required: false
+          schema:
+            type: string
+            format: date
+            enum:
+              - '2026-07-24'
+              - '2026-07-25'
+              - '2026-07-26'
+          example: '2026-07-24'
+        - name: venueId
+          in: query
+          description: Filter by venue ID.
+          required: false
+          schema:
+            $ref: '#/components/schemas/VenueId'
+          example: V1
+        - name: performerId
+          in: query
+          description: Filter by performer ID.
+          required: false
+          schema:
+            $ref: '#/components/schemas/PerformerId'
+          example: P01
+        - $ref: '#/components/parameters/PageParam'
+        - $ref: '#/components/parameters/PageSizeParam'
+      responses:
+        '200':
+          description: Filtered, paginated event list retrieved successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventListResponse'
+              example:
+                total: 20
+                page: 1
+                pageSize: 20
+                filters:
+                  day: '2026-07-24'
+                  venueId: null
+                  performerId: null
+                items:
+                  - id: E01
+                    day: '2026-07-24'
+                    venueId: V1
+                    venueName: Thunder Stage
+                    performerId: P60
+                    performerName: Alter Bridge
+                    start: '11:15'
+                    end: '12:15'
+                    links:
+                      self: /api/events/E01
+                  - id: E02
+                    day: '2026-07-24'
+                    venueId: V1
+                    venueName: Thunder Stage
+                    performerId: P15
+                    performerName: Alice Cooper
+                    start: '12:30'
+                    end: '13:30'
+                    links:
+                      self: /api/events/E02
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  # --------------------------------------------------------------------------
+  # GET /api/events/{id}
+  # --------------------------------------------------------------------------
+  /api/events/{id}:
+    get:
+      operationId: getEventById
+      summary: Get event by ID
+      description: >
+        Returns a single programme event with inline venue and performer
+        sub-objects, plus hypermedia links to both related resources.
+        This endpoint corresponds to `API/transformation/get-event-by-id.xslt`
+        (run with `--stringparam eventId {id}`).
+      tags: [Events]
+      parameters:
+        - $ref: '#/components/parameters/EventIdPath'
+      responses:
+        '200':
+          description: Event retrieved successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventDetail'
+              example:
+                id: E01
+                day: '2026-07-24'
+                start: '11:15'
+                end: '12:15'
+                venue:
+                  id: V1
+                  name: Thunder Stage
+                  capacity: 18000
+                  type: Outdoor Main Stage
+                performer:
+                  id: P60
+                  name: Alter Bridge
+                  genre: Hard Rock
+                  country: USA
+                links:
+                  self: /api/events/E01
+                  venue: /api/venues/V1
+                  performer: /api/performers/P60
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+# ---------------------------------------------------------------------------
+# Tags (for grouping in generated documentation)
+# ---------------------------------------------------------------------------
+tags:
+  - name: Festival
+    description: Festival-level overview, dates and ticket information.
+  - name: Venues
+    description: Festival stages and their properties.
+  - name: Performers
+    description: Artist and band lineup.
+  - name: Events
+    description: Programme — scheduled performances linking venues to performers.

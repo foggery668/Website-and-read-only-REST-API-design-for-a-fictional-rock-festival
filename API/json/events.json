@@ -1,0 +1,232 @@
+{
+  "total": 60,
+  "page": 1,
+  "pageSize": 20,
+  "filters": {
+    "day": null,
+    "venueId": null,
+    "performerId": null
+  },
+  "items": [
+    {
+      "id": "E01",
+      "day": "2026-07-24",
+      "venueId": "V1",
+      "venueName": "Thunder Stage",
+      "performerId": "P60",
+      "performerName": "Alter Bridge",
+      "start": "11:15",
+      "end": "12:15",
+      "links": { "self": "/api/events/E01" }
+    },
+    {
+      "id": "E02",
+      "day": "2026-07-24",
+      "venueId": "V1",
+      "venueName": "Thunder Stage",
+      "performerId": "P15",
+      "performerName": "Alice Cooper",
+      "start": "12:30",
+      "end": "13:30",
+      "links": { "self": "/api/events/E02" }
+    },
+    {
+      "id": "E03",
+      "day": "2026-07-24",
+      "venueId": "V1",
+      "venueName": "Thunder Stage",
+      "performerId": "P11",
+      "performerName": "Kiss",
+      "start": "13:45",
+      "end": "14:45",
+      "links": { "self": "/api/events/E03" }
+    },
+    {
+      "id": "E04",
+      "day": "2026-07-24",
+      "venueId": "V1",
+      "venueName": "Thunder Stage",
+      "performerId": "P12",
+      "performerName": "Def Leppard",
+      "start": "15:00",
+      "end": "16:00",
+      "links": { "self": "/api/events/E04" }
+    },
+    {
+      "id": "E05",
+      "day": "2026-07-24",
+      "venueId": "V1",
+      "venueName": "Thunder Stage",
+      "performerId": "P09",
+      "performerName": "Bon Jovi",
+      "start": "16:15",
+      "end": "17:15",
+      "links": { "self": "/api/events/E05" }
+    },
+    {
+      "id": "E06",
+      "day": "2026-07-24",
+      "venueId": "V1",
+      "venueName": "Thunder Stage",
+      "performerId": "P05",
+      "performerName": "Aerosmith",
+      "start": "17:30",
+      "end": "18:30",
+      "links": { "self": "/api/events/E06" }
+    },
+    {
+      "id": "E07",
+      "day": "2026-07-24",
+      "venueId": "V1",
+      "venueName": "Thunder Stage",
+      "performerId": "P10",
+      "performerName": "Deep Purple",
+      "start": "18:45",
+      "end": "19:45",
+      "links": { "self": "/api/events/E07" }
+    },
+    {
+      "id": "E08",
+      "day": "2026-07-24",
+      "venueId": "V1",
+      "venueName": "Thunder Stage",
+      "performerId": "P03",
+      "performerName": "Guns N' Roses",
+      "start": "20:00",
+      "end": "21:00",
+      "links": { "self": "/api/events/E08" }
+    },
+    {
+      "id": "E09",
+      "day": "2026-07-24",
+      "venueId": "V1",
+      "venueName": "Thunder Stage",
+      "performerId": "P04",
+      "performerName": "AC/DC",
+      "start": "21:15",
+      "end": "22:15",
+      "links": { "self": "/api/events/E09" }
+    },
+    {
+      "id": "E10",
+      "day": "2026-07-24",
+      "venueId": "V1",
+      "venueName": "Thunder Stage",
+      "performerId": "P08",
+      "performerName": "The Rolling Stones",
+      "start": "22:30",
+      "end": "23:30",
+      "links": { "self": "/api/events/E10" }
+    },
+    {
+      "id": "E11",
+      "day": "2026-07-24",
+      "venueId": "V2",
+      "venueName": "Underground Stage",
+      "performerId": "P55",
+      "performerName": "Lovejoy",
+      "start": "11:45",
+      "end": "12:45",
+      "links": { "self": "/api/events/E11" }
+    },
+    {
+      "id": "E12",
+      "day": "2026-07-24",
+      "venueId": "V2",
+      "venueName": "Underground Stage",
+      "performerId": "P34",
+      "performerName": "Franz Ferdinand",
+      "start": "13:00",
+      "end": "14:00",
+      "links": { "self": "/api/events/E12" }
+    },
+    {
+      "id": "E13",
+      "day": "2026-07-24",
+      "venueId": "V2",
+      "venueName": "Underground Stage",
+      "performerId": "P35",
+      "performerName": "Interpol",
+      "start": "14:15",
+      "end": "15:15",
+      "links": { "self": "/api/events/E13" }
+    },
+    {
+      "id": "E14",
+      "day": "2026-07-24",
+      "venueId": "V2",
+      "venueName": "Underground Stage",
+      "performerId": "P40",
+      "performerName": "Cage the Elephant",
+      "start": "15:30",
+      "end": "16:30",
+      "links": { "self": "/api/events/E14" }
+    },
+    {
+      "id": "E15",
+      "day": "2026-07-24",
+      "venueId": "V2",
+      "venueName": "Underground Stage",
+      "performerId": "P31",
+      "performerName": "The Black Keys",
+      "start": "16:45",
+      "end": "17:45",
+      "links": { "self": "/api/events/E15" }
+    },
+    {
+      "id": "E16",
+      "day": "2026-07-24",
+      "venueId": "V2",
+      "venueName": "Underground Stage",
+      "performerId": "P39",
+      "performerName": "The White Stripes",
+      "start": "18:00",
+      "end": "19:00",
+      "links": { "self": "/api/events/E16" }
+    },
+    {
+      "id": "E17",
+      "day": "2026-07-24",
+      "venueId": "V2",
+      "venueName": "Underground Stage",
+      "performerId": "P56",
+      "performerName": "Stone Temple Pilots",
+      "start": "19:15",
+      "end": "20:15",
+      "links": { "self": "/api/events/E17" }
+    },
+    {
+      "id": "E18",
+      "day": "2026-07-24",
+      "venueId": "V2",
+      "venueName": "Underground Stage",
+      "performerId": "P22",
+      "performerName": "The Strokes",
+      "start": "20:30",
+      "end": "21:30",
+      "links": { "self": "/api/events/E18" }
+    },
+    {
+      "id": "E19",
+      "day": "2026-07-24",
+      "venueId": "V2",
+      "venueName": "Underground Stage",
+      "performerId": "P52",
+      "performerName": "Soundgarden",
+      "start": "21:45",
+      "end": "22:45",
+      "links": { "self": "/api/events/E19" }
+    },
+    {
+      "id": "E20",
+      "day": "2026-07-24",
+      "venueId": "V2",
+      "venueName": "Underground Stage",
+      "performerId": "P30",
+      "performerName": "The Smashing Pumpkins",
+      "start": "23:00",
+      "end": "00:00",
+      "links": { "self": "/api/events/E20" }
+    }
+  ]
+}

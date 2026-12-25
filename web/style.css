@@ -1,0 +1,71 @@
+:root {
+    --red:       #9B2F1C;
+    --dark:      #0d0d0d;
+    --mid:       #181818;
+    --border:    #2b2b2b;
+    --text:      #ddd;
+    --muted:     #888;
+}
+html {scroll-behavior: smooth;}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text);
+    background-color: var(--dark);
+    background-image: url("https://picsum.photos/id/545/1920/1080?grayscale&blur=3");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+header {
+    background: rgba(0, 0, 0, 0.96);
+    padding: 24px 20px 16px;
+    text-align: center;
+    border-bottom: 3px solid var(--red);
+}
+
+nav ul  { list-style: none; display: flex; gap: 24px; justify-content: center; margin-top: 14px; }
+nav a   { color: var(--text); text-decoration: none; text-transform: uppercase; letter-spacing: 1px; font-size: 14px; font-weight: 600; }
+nav a:hover { color: var(--red); }
+
+main {
+    width: min(900px, 90vw);
+    margin: 0 auto;
+    background: rgba(18, 18, 18, 0.94);
+}
+
+section { padding: 28px 30px; border-bottom: 1px solid var(--border); }
+
+h1 {font-size: 2.8rem; color: var(--red); letter-spacing: 3px; }
+h2 {font-size: 1.9rem; color: var(--red); letter-spacing: 2px; margin-bottom: 18px; }
+h3 {font-size: 1.2rem; color: #fff; letter-spacing: 1px; margin-bottom: 4px; }
+
+p       { margin-bottom: 10px; }
+ul, ol  { padding-left: 20px; }
+li      { margin: 5px 0; }
+a       { color: var(--red); }
+a:hover { text-decoration: underline; }
+
+article { padding: 12px 0; border-bottom: 1px solid var(--border); display: flex; gap: 16px; align-items: baseline; flex-wrap: wrap; }
+article:last-child { border-bottom: none; }
+article h3 { flex: 1 1 180px; }
+
+time    { font-weight: 600; color: var(--red); white-space: nowrap; }
+address { font-style: normal; }
+
+.tag            { display: inline-block; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; padding: 2px 8px; color: #fff; }
+.tag-thunder    { background: var(--red); }
+.tag-underground { background: #444; }
+.meta           { font-size: 13px; color: var(--muted); }
+
+.performerimages     { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin: 20px 0; }
+.performerimages img { width: 300px; height: 200px; object-fit: cover; border: 2px solid var(--red); }
+
+aside  { background: var(--mid); padding: 18px; border-left: 4px solid var(--red); margin-top: 18px; }
+
+footer { background: #000; text-align: center; padding: 16px; font-size: 13px; color: var(--muted); border-top: 3px solid var(--red); }

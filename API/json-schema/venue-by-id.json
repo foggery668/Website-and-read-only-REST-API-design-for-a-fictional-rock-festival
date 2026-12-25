@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ironrootsfestival.example.com/api/json-schema/venue-by-id.json",
+  "title": "VenueDetail",
+  "description": "Response schema for GET /api/venues/{id} — single venue with event count",
+  "type": "object",
+  "required": ["id", "name", "capacity", "type", "eventCount", "links"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Venue identifier — V followed by one or more digits",
+      "pattern": "^V[0-9]+$",
+      "example": "V1"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "example": "Thunder Stage"
+    },
+    "capacity": {
+      "type": "integer",
+      "minimum": 500,
+      "maximum": 200000,
+      "example": 18000
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "Outdoor Main Stage",
+        "Outdoor Secondary Stage",
+        "Indoor Stage",
+        "Indoor Arena"
+      ]
+    },
+    "eventCount": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Total number of programme events scheduled at this venue",
+      "example": 30
+    },
+    "links": {
+      "type": "object",
+      "required": ["self", "events"],
+      "additionalProperties": false,
+      "properties": {
+        "self":   { "type": "string" },
+        "events": { "type": "string" }
+      }
+    }
+  }
+}

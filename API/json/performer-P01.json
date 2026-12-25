@@ -1,0 +1,20 @@
+{
+  "id": "P01",
+  "name": "Metallica",
+  "genre": "Heavy Metal",
+  "country": "USA",
+  "events": [
+    {
+      "id": "E50",
+      "day": "2026-07-26",
+      "venueId": "V1",
+      "start": "22:30",
+      "end": "23:30",
+      "links": { "self": "/api/events/E50" }
+    }
+  ],
+  "links": {
+    "self": "/api/performers/P01",
+    "events": "/api/events?performerId=P01"
+  }
+}

@@ -1,0 +1,207 @@
+{
+  "total": 60,
+  "page": 1,
+  "pageSize": 20,
+  "items": [
+    {
+      "id": "P01",
+      "name": "Metallica",
+      "genre": "Heavy Metal",
+      "country": "USA",
+      "links": {
+        "self": "/api/performers/P01",
+        "events": "/api/events?performerId=P01"
+      }
+    },
+    {
+      "id": "P02",
+      "name": "Iron Maiden",
+      "genre": "Heavy Metal",
+      "country": "UK",
+      "links": {
+        "self": "/api/performers/P02",
+        "events": "/api/events?performerId=P02"
+      }
+    },
+    {
+      "id": "P03",
+      "name": "Guns N' Roses",
+      "genre": "Hard Rock",
+      "country": "USA",
+      "links": {
+        "self": "/api/performers/P03",
+        "events": "/api/events?performerId=P03"
+      }
+    },
+    {
+      "id": "P04",
+      "name": "AC/DC",
+      "genre": "Hard Rock",
+      "country": "Australia",
+      "links": {
+        "self": "/api/performers/P04",
+        "events": "/api/events?performerId=P04"
+      }
+    },
+    {
+      "id": "P05",
+      "name": "Aerosmith",
+      "genre": "Hard Rock",
+      "country": "USA",
+      "links": {
+        "self": "/api/performers/P05",
+        "events": "/api/events?performerId=P05"
+      }
+    },
+    {
+      "id": "P06",
+      "name": "Foo Fighters",
+      "genre": "Alternative Rock",
+      "country": "USA",
+      "links": {
+        "self": "/api/performers/P06",
+        "events": "/api/events?performerId=P06"
+      }
+    },
+    {
+      "id": "P07",
+      "name": "Red Hot Chili Peppers",
+      "genre": "Alternative Rock",
+      "country": "USA",
+      "links": {
+        "self": "/api/performers/P07",
+        "events": "/api/events?performerId=P07"
+      }
+    },
+    {
+      "id": "P08",
+      "name": "The Rolling Stones",
+      "genre": "Rock",
+      "country": "UK",
+      "links": {
+        "self": "/api/performers/P08",
+        "events": "/api/events?performerId=P08"
+      }
+    },
+    {
+      "id": "P09",
+      "name": "Bon Jovi",
+      "genre": "Hard Rock",
+      "country": "USA",
+      "links": {
+        "self": "/api/performers/P09",
+        "events": "/api/events?performerId=P09"
+      }
+    },
+    {
+      "id": "P10",
+      "name": "Deep Purple",
+      "genre": "Hard Rock",
+      "country": "UK",
+      "links": {
+        "self": "/api/performers/P10",
+        "events": "/api/events?performerId=P10"
+      }
+    },
+    {
+      "id": "P11",
+      "name": "Kiss",
+      "genre": "Hard Rock",
+      "country": "USA",
+      "links": {
+        "self": "/api/performers/P11",
+        "events": "/api/events?performerId=P11"
+      }
+    },
+    {
+      "id": "P12",
+      "name": "Def Leppard",
+      "genre": "Hard Rock",
+      "country": "UK",
+      "links": {
+        "self": "/api/performers/P12",
+        "events": "/api/events?performerId=P12"
+      }
+    },
+    {
+      "id": "P13",
+      "name": "Judas Priest",
+      "genre": "Heavy Metal",
+      "country": "UK",
+      "links": {
+        "self": "/api/performers/P13",
+        "events": "/api/events?performerId=P13"
+      }
+    },
+    {
+      "id": "P14",
+      "name": "Ozzy Osbourne",
+      "genre": "Heavy Metal",
+      "country": "UK",
+      "links": {
+        "self": "/api/performers/P14",
+        "events": "/api/events?performerId=P14"
+      }
+    },
+    {
+      "id": "P15",
+      "name": "Alice Cooper",
+      "genre": "Hard Rock",
+      "country": "USA",
+      "links": {
+        "self": "/api/performers/P15",
+        "events": "/api/events?performerId=P15"
+      }
+    },
+    {
+      "id": "P16",
+      "name": "Arctic Monkeys",
+      "genre": "Indie Rock",
+      "country": "UK",
+      "links": {
+        "self": "/api/performers/P16",
+        "events": "/api/events?performerId=P16"
+      }
+    },
+    {
+      "id": "P17",
+      "name": "The Killers",
+      "genre": "Alternative Rock",
+      "country": "USA",
+      "links": {
+        "self": "/api/performers/P17",
+        "events": "/api/events?performerId=P17"
+      }
+    },
+    {
+      "id": "P18",
+      "name": "Muse",
+      "genre": "Alternative Rock",
+      "country": "UK",
+      "links": {
+        "self": "/api/performers/P18",
+        "events": "/api/events?performerId=P18"
+      }
+    },
+    {
+      "id": "P19",
+      "name": "Radiohead",
+      "genre": "Alternative Rock",
+      "country": "UK",
+      "links": {
+        "self": "/api/performers/P19",
+        "events": "/api/events?performerId=P19"
+      }
+    },
+    {
+      "id": "P20",
+      "name": "Imagine Dragons",
+      "genre": "Alternative Rock",
+      "country": "USA",
+      "links": {
+        "self": "/api/performers/P20",
+        "events": "/api/events?performerId=P20"
+      }
+    }
+  ]
+}

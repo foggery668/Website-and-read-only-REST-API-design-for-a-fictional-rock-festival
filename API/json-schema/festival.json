@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ironrootsfestival.example.com/api/json-schema/festival.json",
+  "title": "Festival",
+  "description": "Response schema for GET /api/festival",
+  "type": "object",
+  "required": ["id", "name", "edition", "year", "description", "location", "dates", "tickets", "links"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Festival identifier — IRF followed by 4-digit year",
+      "pattern": "^IRF[0-9]{4}$",
+      "example": "IRF2026"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "example": "Iron Roots Festival"
+    },
+    "edition": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 99,
+      "example": 3
+    },
+    "year": {
+      "type": "integer",
+      "minimum": 2000,
+      "maximum": 2099,
+      "example": 2026
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "location": {
+      "type": "object",
+      "required": ["city", "country"],
+      "additionalProperties": false,
+      "properties": {
+        "city":    { "type": "string", "minLength": 1 },
+        "country": { "type": "string", "minLength": 1 }
+      }
+    },
+    "dates": {
+      "type": "object",
+      "required": ["start", "end"],
+      "additionalProperties": false,
+      "properties": {
+        "start": { "type": "string", "format": "date", "example": "2026-07-24" },
+        "end":   { "type": "string", "format": "date", "example": "2026-07-26" }
+      }
+    },
+    "tickets": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "price", "currency"],
+        "additionalProperties": false,
+        "properties": {
+          "id":       { "type": "string", "pattern": "^T[0-9]$" },
+          "name":     { "type": "string", "minLength": 1 },
+          "price":    { "type": "number", "exclusiveMinimum": 0 },
+          "currency": { "type": "string", "pattern": "^[A-Z]{3}$" }
+        }
+      }
+    },
+    "links": {
+      "type": "object",
+      "required": ["self", "venues", "performers", "events"],
+      "additionalProperties": false,
+      "properties": {
+        "self":       { "type": "string" },
+        "venues":     { "type": "string" },
+        "performers": { "type": "string" },
+        "events":     { "type": "string" }
+      }
+    }
+  }
+}

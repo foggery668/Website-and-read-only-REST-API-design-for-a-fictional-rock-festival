@@ -1,0 +1,23 @@
+{
+  "id": "E01",
+  "day": "2026-07-24",
+  "start": "11:15",
+  "end": "12:15",
+  "venue": {
+    "id": "V1",
+    "name": "Thunder Stage",
+    "capacity": 18000,
+    "type": "Outdoor Main Stage"
+  },
+  "performer": {
+    "id": "P60",
+    "name": "Alter Bridge",
+    "genre": "Hard Rock",
+    "country": "USA"
+  },
+  "links": {
+    "self": "/api/events/E01",
+    "venue": "/api/venues/V1",
+    "performer": "/api/performers/P60"
+  }
+}

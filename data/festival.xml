@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<festival xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:noNamespaceSchemaLocation="festival.xsd"
+          id="IRF2026" name="Iron Roots Festival" edition="3" year="2026">
+
+    <description>Iron Roots Festival is a three-day international rock festival held annually in Prague, Czech Republic. Now in its third edition, IRF brings together legendary classic rock acts and contemporary bands across two outdoor stages, bridging classic rock heritage with modern rock evolution. All performances are fully live with no DJ sets.</description>
+
+    <location>
+        <city>Prague</city>
+        <country>Czech Republic</country>
+    </location>
+
+    <dateRange start="2026-07-24" end="2026-07-26"/>
+
+    <tickets>
+        <tier id="T1" name="3-Day Pass"        price="189.99" currency="EUR"/>
+        <tier id="T2" name="Single Day Ticket"  price="79.99"  currency="EUR"/>
+        <tier id="T3" name="VIP Package"        price="349.99" currency="EUR"/>
+    </tickets>
+
+    <venues>
+        <venue id="V1">
+            <name>Thunder Stage</name>
+            <capacity>18000</capacity>
+            <type>Outdoor Main Stage</type>
+        </venue>
+        <venue id="V2">
+            <name>Underground Stage</name>
+            <capacity>6000</capacity>
+            <type>Outdoor Secondary Stage</type>
+        </venue>
+    </venues>
+
+    <performers>
+        <performer id="P01"><name>Metallica</name><genre>Heavy Metal</genre><country>USA</country></performer>
+        <performer id="P02"><name>Iron Maiden</name><genre>Heavy Metal</genre><country>UK</country></performer>
+        <performer id="P03"><name>Guns N' Roses</name><genre>Hard Rock</genre><country>USA</country></performer>
+        <performer id="P04"><name>AC/DC</name><genre>Hard Rock</genre><country>Australia</country></performer>
+        <performer id="P05"><name>Aerosmith</name><genre>Hard Rock</genre><country>USA</country></performer>
+        <performer id="P06"><name>Foo Fighters</name><genre>Alternative Rock</genre><country>USA</country></performer>
+        <performer id="P07"><name>Red Hot Chili Peppers</name><genre>Alternative Rock</genre><country>USA</country></performer>
+        <performer id="P08"><name>The Rolling Stones</name><genre>Rock</genre><country>UK</country></performer>
+        <performer id="P09"><name>Bon Jovi</name><genre>Hard Rock</genre><country>USA</country></performer>
+        <performer id="P10"><name>Deep Purple</name><genre>Hard Rock</genre><country>UK</country></performer>
+        <performer id="P11"><name>Kiss</name><genre>Hard Rock</genre><country>USA</country></performer>
+        <performer id="P12"><name>Def Leppard</name><genre>Hard Rock</genre><country>UK</country></performer>
+        <performer id="P13"><name>Judas Priest</name><genre>Heavy Metal</genre><country>UK</country></performer>
+        <performer id="P14"><name>Ozzy Osbourne</name><genre>Heavy Metal</genre><country>UK</country></performer>
+        <performer id="P15"><name>Alice Cooper</name><genre>Hard Rock</genre><country>USA</country></performer>
+        <performer id="P16"><name>Arctic Monkeys</name><genre>Indie Rock</genre><country>UK</country></performer>
+        <performer id="P17"><name>The Killers</name><genre>Alternative Rock</genre><country>USA</country></performer>
+        <performer id="P18"><name>Muse</name><genre>Alternative Rock</genre><country>UK</country></performer>
+        <performer id="P19"><name>Radiohead</name><genre>Alternative Rock</genre><country>UK</country></performer>
+        <performer id="P20"><name>Imagine Dragons</name><genre>Alternative Rock</genre><country>USA</country></performer>
+        <performer id="P21"><name>Thirty Seconds to Mars</name><genre>Alternative Rock</genre><country>USA</country></performer>
+        <performer id="P22"><name>The Strokes</name><genre>Indie Rock</genre><country>USA</country></performer>
+        <performer id="P23"><name>Kings of Leon</name><genre>Alternative Rock</genre><country>USA</country></performer>
+        <performer id="P24"><name>Paramore</name><genre>Alternative Rock</genre><country>USA</country></performer>
+        <performer id="P25"><name>Bring Me the Horizon</name><genre>Metalcore</genre><country>UK</country></performer>
+        <performer id="P26"><name>Linkin Park</name><genre>Alternative Rock</genre><country>USA</country></performer>
+        <performer id="P27"><name>Green Day</name><genre>Punk Rock</genre><country>USA</country></performer>
+        <performer id="P28"><name>Fall Out Boy</name><genre>Pop Punk</genre><country>USA</country></performer>
+        <performer id="P29"><name>My Chemical Romance</name><genre>Alternative Rock</genre><country>USA</country></performer>
+        <performer id="P30"><name>The Smashing Pumpkins</name><genre>Alternative Rock</genre><country>USA</country></performer>
+        <performer id="P31"><name>The Black Keys</name><genre>Garage Rock</genre><country>USA</country></performer>
+        <performer id="P32"><name>Royal Blood</name><genre>Alternative Rock</genre><country>UK</country></performer>
+        <performer id="P33"><name>Måneskin</name><genre>Rock</genre><country>Italy</country></performer>
+        <performer id="P34"><name>Franz Ferdinand</name><genre>Indie Rock</genre><country>UK</country></performer>
+        <performer id="P35"><name>Interpol</name><genre>Indie Rock</genre><country>USA</country></performer>
+        <performer id="P36"><name>The 1975</name><genre>Alternative Rock</genre><country>UK</country></performer>
+        <performer id="P37"><name>Nothing But Thieves</name><genre>Alternative Rock</genre><country>UK</country></performer>
+        <performer id="P38"><name>Wolf Alice</name><genre>Alternative Rock</genre><country>UK</country></performer>
+        <performer id="P39"><name>The White Stripes</name><genre>Garage Rock</genre><country>USA</country></performer>
+        <performer id="P40"><name>Cage the Elephant</name><genre>Alternative Rock</genre><country>USA</country></performer>
+        <performer id="P41"><name>Slipknot</name><genre>Heavy Metal</genre><country>USA</country></performer>
+        <performer id="P42"><name>Rammstein</name><genre>Industrial Metal</genre><country>Germany</country></performer>
+        <performer id="P43"><name>System of a Down</name><genre>Alternative Metal</genre><country>USA</country></performer>
+        <performer id="P44"><name>Korn</name><genre>Nu Metal</genre><country>USA</country></performer>
+        <performer id="P45"><name>Avenged Sevenfold</name><genre>Heavy Metal</genre><country>USA</country></performer>
+        <performer id="P46"><name>Megadeth</name><genre>Thrash Metal</genre><country>USA</country></performer>
+        <performer id="P47"><name>Sabaton</name><genre>Power Metal</genre><country>Sweden</country></performer>
+        <performer id="P48"><name>Ghost</name><genre>Rock</genre><country>Sweden</country></performer>
+        <performer id="P49"><name>Nightwish</name><genre>Symphonic Metal</genre><country>Finland</country></performer>
+        <performer id="P50"><name>Gojira</name><genre>Progressive Metal</genre><country>France</country></performer>
+        <performer id="P51"><name>Oasis</name><genre>Rock</genre><country>UK</country></performer>
+        <performer id="P52"><name>Soundgarden</name><genre>Grunge</genre><country>USA</country></performer>
+        <performer id="P53"><name>Blur</name><genre>Britpop</genre><country>UK</country></performer>
+        <performer id="P54"><name>Placebo</name><genre>Alternative Rock</genre><country>UK</country></performer>
+        <performer id="P55"><name>Lovejoy</name><genre>Indie Rock</genre><country>UK</country></performer>
+        <performer id="P56"><name>Stone Temple Pilots</name><genre>Alternative Rock</genre><country>USA</country></performer>
+        <performer id="P57"><name>Pearl Jam</name><genre>Grunge</genre><country>USA</country></performer>
+        <performer id="P58"><name>The Offspring</name><genre>Punk Rock</genre><country>USA</country></performer>
+        <performer id="P59"><name>Blink-182</name><genre>Punk Rock</genre><country>USA</country></performer>
+        <performer id="P60"><name>Alter Bridge</name><genre>Hard Rock</genre><country>USA</country></performer>
+    </performers>
+
+        <programme>
+        <!-- ============================================================ -->
+        <!-- DAY 1 — 2026-07-24 — Classic Rock Heritage                   -->
+        <!-- Afternoon: emerging/alt acts on Underground, smaller         -->
+        <!-- established acts on Thunder. Evening: established            -->
+        <!-- international bands. Night: classic rock headliners.         -->
+        <!-- ============================================================ -->
+
+        <!-- Thunder Stage — Day 1 (Classic Rock & Hard Rock progression) -->
+        <event id="E01" day="2026-07-24" venue="V1" performer="P60" start="11:15" end="12:15"/> <!-- Alter Bridge -->
+        <event id="E02" day="2026-07-24" venue="V1" performer="P15" start="12:30" end="13:30"/> <!-- Alice Cooper -->
+        <event id="E03" day="2026-07-24" venue="V1" performer="P11" start="13:45" end="14:45"/> <!-- Kiss -->
+        <event id="E04" day="2026-07-24" venue="V1" performer="P12" start="15:00" end="16:00"/> <!-- Def Leppard -->
+        <event id="E05" day="2026-07-24" venue="V1" performer="P09" start="16:15" end="17:15"/> <!-- Bon Jovi -->
+        <event id="E06" day="2026-07-24" venue="V1" performer="P05" start="17:30" end="18:30"/> <!-- Aerosmith -->
+        <event id="E07" day="2026-07-24" venue="V1" performer="P10" start="18:45" end="19:45"/> <!-- Deep Purple -->
+        <event id="E08" day="2026-07-24" venue="V1" performer="P03" start="20:00" end="21:00"/> <!-- Guns N' Roses -->
+        <event id="E09" day="2026-07-24" venue="V1" performer="P04" start="21:15" end="22:15"/> <!-- AC/DC (co-headliner) -->
+        <event id="E10" day="2026-07-24" venue="V1" performer="P08" start="22:30" end="23:30"/> <!-- Rolling Stones (HEADLINER) -->
+
+        <!-- Underground Stage — Day 1 (90s alt / grunge / indie) -->
+        <event id="E11" day="2026-07-24" venue="V2" performer="P55" start="11:45" end="12:45"/> <!-- Lovejoy (emerging opener) -->
+        <event id="E12" day="2026-07-24" venue="V2" performer="P34" start="13:00" end="14:00"/> <!-- Franz Ferdinand -->
+        <event id="E13" day="2026-07-24" venue="V2" performer="P35" start="14:15" end="15:15"/> <!-- Interpol -->
+        <event id="E14" day="2026-07-24" venue="V2" performer="P40" start="15:30" end="16:30"/> <!-- Cage the Elephant -->
+        <event id="E15" day="2026-07-24" venue="V2" performer="P31" start="16:45" end="17:45"/> <!-- The Black Keys -->
+        <event id="E16" day="2026-07-24" venue="V2" performer="P39" start="18:00" end="19:00"/> <!-- The White Stripes -->
+        <event id="E17" day="2026-07-24" venue="V2" performer="P56" start="19:15" end="20:15"/> <!-- Stone Temple Pilots -->
+        <event id="E18" day="2026-07-24" venue="V2" performer="P22" start="20:30" end="21:30"/> <!-- The Strokes -->
+        <event id="E19" day="2026-07-24" venue="V2" performer="P52" start="21:45" end="22:45"/> <!-- Soundgarden -->
+        <event id="E20" day="2026-07-24" venue="V2" performer="P30" start="23:00" end="00:00"/> <!-- Smashing Pumpkins (closer) -->
+
+        <!-- ============================================================ -->
+        <!-- DAY 2 — 2026-07-25 — Modern Rock & Alternative              -->
+        <!-- Modern alt/metal warm-up, evening alt-rock royalty,          -->
+        <!-- night closes with Britpop and arena alt-rock headliners.    -->
+        <!-- ============================================================ -->
+
+        <!-- Thunder Stage — Day 2 (Modern Metal warm-up → Alt Rock royalty) -->
+        <event id="E21" day="2026-07-25" venue="V1" performer="P45" start="11:15" end="12:15"/> <!-- Avenged Sevenfold -->
+        <event id="E22" day="2026-07-25" venue="V1" performer="P48" start="12:30" end="13:30"/> <!-- Ghost -->
+        <event id="E23" day="2026-07-25" venue="V1" performer="P44" start="13:45" end="14:45"/> <!-- Korn -->
+        <event id="E24" day="2026-07-25" venue="V1" performer="P43" start="15:00" end="16:00"/> <!-- System of a Down -->
+        <event id="E25" day="2026-07-25" venue="V1" performer="P26" start="16:15" end="17:15"/> <!-- Linkin Park -->
+        <event id="E26" day="2026-07-25" venue="V1" performer="P57" start="17:30" end="18:30"/> <!-- Pearl Jam -->
+        <event id="E27" day="2026-07-25" venue="V1" performer="P07" start="18:45" end="19:45"/> <!-- Red Hot Chili Peppers -->
+        <event id="E28" day="2026-07-25" venue="V1" performer="P18" start="20:00" end="21:00"/> <!-- Muse -->
+        <event id="E29" day="2026-07-25" venue="V1" performer="P06" start="21:15" end="22:15"/> <!-- Foo Fighters (co-headliner) -->
+        <event id="E30" day="2026-07-25" venue="V1" performer="P51" start="22:30" end="23:30"/> <!-- Oasis (HEADLINER) -->
+
+        <!-- Underground Stage — Day 2 (Modern indie / alt / Britpop) -->
+        <event id="E31" day="2026-07-25" venue="V2" performer="P38" start="11:45" end="12:45"/> <!-- Wolf Alice (emerging) -->
+        <event id="E32" day="2026-07-25" venue="V2" performer="P54" start="13:00" end="14:00"/> <!-- Placebo -->
+        <event id="E33" day="2026-07-25" venue="V2" performer="P53" start="14:15" end="15:15"/> <!-- Blur -->
+        <event id="E34" day="2026-07-25" venue="V2" performer="P32" start="15:30" end="16:30"/> <!-- Royal Blood -->
+        <event id="E35" day="2026-07-25" venue="V2" performer="P36" start="16:45" end="17:45"/> <!-- The 1975 -->
+        <event id="E36" day="2026-07-25" venue="V2" performer="P23" start="18:00" end="19:00"/> <!-- Kings of Leon -->
+        <event id="E37" day="2026-07-25" venue="V2" performer="P20" start="19:15" end="20:15"/> <!-- Imagine Dragons -->
+        <event id="E38" day="2026-07-25" venue="V2" performer="P19" start="20:30" end="21:30"/> <!-- Radiohead -->
+        <event id="E39" day="2026-07-25" venue="V2" performer="P17" start="21:45" end="22:45"/> <!-- The Killers -->
+        <event id="E40" day="2026-07-25" venue="V2" performer="P16" start="23:00" end="00:00"/> <!-- Arctic Monkeys (closer) -->
+
+        <!-- ============================================================ -->
+        <!-- DAY 3 — 2026-07-26 — Heavy Metal & Punk                     -->
+        <!-- Modern metal climbs through the day on Thunder; punk         -->
+        <!-- and pop-punk wave on Underground; closes with Metallica.     -->
+        <!-- ============================================================ -->
+
+        <!-- Thunder Stage — Day 3 (Modern → Heavy Metal headliners) -->
+        <event id="E41" day="2026-07-26" venue="V1" performer="P50" start="11:15" end="12:15"/> <!-- Gojira -->
+        <event id="E42" day="2026-07-26" venue="V1" performer="P47" start="12:30" end="13:30"/> <!-- Sabaton -->
+        <event id="E43" day="2026-07-26" venue="V1" performer="P49" start="13:45" end="14:45"/> <!-- Nightwish -->
+        <event id="E44" day="2026-07-26" venue="V1" performer="P46" start="15:00" end="16:00"/> <!-- Megadeth -->
+        <event id="E45" day="2026-07-26" venue="V1" performer="P14" start="16:15" end="17:15"/> <!-- Ozzy Osbourne -->
+        <event id="E46" day="2026-07-26" venue="V1" performer="P13" start="17:30" end="18:30"/> <!-- Judas Priest -->
+        <event id="E47" day="2026-07-26" venue="V1" performer="P42" start="18:45" end="19:45"/> <!-- Rammstein -->
+        <event id="E48" day="2026-07-26" venue="V1" performer="P41" start="20:00" end="21:00"/> <!-- Slipknot -->
+        <event id="E49" day="2026-07-26" venue="V1" performer="P02" start="21:15" end="22:15"/> <!-- Iron Maiden (co-headliner) -->
+        <event id="E50" day="2026-07-26" venue="V1" performer="P01" start="22:30" end="23:30"/> <!-- Metallica (HEADLINER) -->
+
+        <!-- Underground Stage — Day 3 (Punk, pop-punk, modern alt) -->
+        <event id="E51" day="2026-07-26" venue="V2" performer="P37" start="11:45" end="12:45"/> <!-- Nothing But Thieves (emerging) -->
+        <event id="E52" day="2026-07-26" venue="V2" performer="P33" start="13:00" end="14:00"/> <!-- Måneskin -->
+        <event id="E53" day="2026-07-26" venue="V2" performer="P21" start="14:15" end="15:15"/> <!-- Thirty Seconds to Mars -->
+        <event id="E54" day="2026-07-26" venue="V2" performer="P25" start="15:30" end="16:30"/> <!-- Bring Me the Horizon -->
+        <event id="E55" day="2026-07-26" venue="V2" performer="P58" start="16:45" end="17:45"/> <!-- The Offspring -->
+        <event id="E56" day="2026-07-26" venue="V2" performer="P24" start="18:00" end="19:00"/> <!-- Paramore -->
+        <event id="E57" day="2026-07-26" venue="V2" performer="P28" start="19:15" end="20:15"/> <!-- Fall Out Boy -->
+        <event id="E58" day="2026-07-26" venue="V2" performer="P29" start="20:30" end="21:30"/> <!-- My Chemical Romance -->
+        <event id="E59" day="2026-07-26" venue="V2" performer="P59" start="21:45" end="22:45"/> <!-- Blink-182 -->
+        <event id="E60" day="2026-07-26" venue="V2" performer="P27" start="23:00" end="00:00"/> <!-- Green Day (closer) -->
+    </programme>
+
+</festival>

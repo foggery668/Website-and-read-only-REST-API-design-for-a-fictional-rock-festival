@@ -1,0 +1,41 @@
+{
+  "id": "IRF2026",
+  "name": "Iron Roots Festival",
+  "edition": 3,
+  "year": 2026,
+  "description": "Iron Roots Festival is a three-day international rock festival held annually in Prague, Czech Republic. Now in its third edition, IRF brings together legendary classic rock acts and contemporary bands across two outdoor stages, bridging classic rock heritage with modern rock evolution. All performances are fully live with no DJ sets.",
+  "location": {
+    "city": "Prague",
+    "country": "Czech Republic"
+  },
+  "dates": {
+    "start": "2026-07-24",
+    "end": "2026-07-26"
+  },
+  "tickets": [
+    {
+      "id": "T1",
+      "name": "3-Day Pass",
+      "price": 189.99,
+      "currency": "EUR"
+    },
+    {
+      "id": "T2",
+      "name": "Single Day Ticket",
+      "price": 79.99,
+      "currency": "EUR"
+    },
+    {
+      "id": "T3",
+      "name": "VIP Package",
+      "price": 349.99,
+      "currency": "EUR"
+    }
+  ],
+  "links": {
+    "self": "/api/festival",
+    "venues": "/api/venues",
+    "performers": "/api/performers",
+    "events": "/api/events"
+  }
+}
